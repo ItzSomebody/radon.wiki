@@ -1,5 +1,5 @@
 ## 2.0.0 - Redesign of most of the obfuscator
-* The transformer system has undergone a major change by removing the heavy, normal, light, remove, obfuscate nonsense and instead allows for individual component enabled.
+* The transformer system has undergone a major change by removing the heavy, normal, light, remove, obfuscate nonsense and instead allows for individual component enabling.
 * Adding your own transformers is now several times easier as the ConfigurationParser and transformer system has been changed.
 * Removes the useless crasher transformer as many decompilers have gotten smart enough to handle it correctly.
 * Adds the resource renamer transformer.
