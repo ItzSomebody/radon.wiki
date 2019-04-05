@@ -8,4 +8,4 @@
 * **Q: Why are concepts taken directly from other obfuscators/bytecode manipulation tools? (i.e. expiration transformer which is directly based on Allatori's expiration obfuscation)**
 * *A: I thought those would be interesting to include in an obfuscation tool.*
 * **Q: My Java 9+ installation doesn't have a rt.jar! What do I do?**
-* *A: Try [this](https://github.com/Storyyeller/jrt-extractor).
+* *A: Try [this](https://github.com/Storyyeller/jrt-extractor).*
