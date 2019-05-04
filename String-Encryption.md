@@ -1,5 +1,3 @@
-Radon has the ability to encrypt string constants to obzcure the meaningfulness of said strings.
-
 | Setting | Expected Value | Description |
 | --- | --- | --- |
 | exempted_strings | List | List of strings Radon will not encrypt. |
