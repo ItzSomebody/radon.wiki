@@ -1,6 +1,6 @@
 Method invocations and field accesses will quickly give away what the code does to an attacker. For example, a reverse-engineer might search for all classes which invoke `java.net` classes to locate anti-piracy code.
 
-To combat this, Radon converts said references to dynamic calls which are resolved on runtime using Java's [invokedynamic](https://docs.oracle.com/javase/8/docs/technotes/guides/vm/multiple-language-support.html#invokedynamic) instruction.
+To combat this, Radon converts said references to scrambled dynamic calls which are resolved on runtime using Java's [invokedynamic](https://docs.oracle.com/javase/8/docs/technotes/guides/vm/multiple-language-support.html#invokedynamic) instruction.
 
 Before:
 ```java
