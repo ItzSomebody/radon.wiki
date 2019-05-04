@@ -1,4 +1,4 @@
-In the rare cases numerical constants are important, Radon supports scrambling of said constants.
+In the rare cases numerical constants are critically-sensitive, Radon supports scrambling of said constants.
 
 Before:
 ```java
