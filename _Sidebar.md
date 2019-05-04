@@ -1,6 +1,6 @@
 * [Home](https://github.com/ItzSomebody/Radon/wiki)
 * [Changelog](https://github.com/ItzSomebody/Radon/wiki/Changelog)
-* [Features](https://github.com/ItzSomebody/Radon/wiki/Features)
+* Features
     * [String Encryption](https://github.com/ItzSomebody/Radon/wiki/String-Encryption)
     * [Flow Obfuscation](https://github.com/ItzSomebody/Radon/wiki/Flow-Obfuscation)
     * [Reference Obfuscation](https://github.com/ItzSomebody/Radon/wiki/Reference-Obfuscation)
@@ -13,8 +13,6 @@
     * [Expiration](https://github.com/ItzSomebody/Radon/wiki/Expiration)
     * [Watermark](https://github.com/ItzSomebody/Radon/wiki/Watermark)
     * [Renamer](https://github.com/ItzSomebody/Radon/wiki/Renamer)
-    * [Trash Classes](https://github.com/ItzSomebody/Radon/wiki/Trash-Classes)
-    * [Dictionary](https://github.com/ItzSomebody/Radon/wiki/Dictionary)
 * [Configuration](https://github.com/ItzSomebody/Radon/wiki/Configuration)
     * [Exclusions](https://github.com/ItzSomebody/Radon/wiki/Exclusions)
     * [String Encryption](https://github.com/ItzSomebody/Radon/wiki/String-Encryption-Configuration)
