@@ -1,4 +1,4 @@
-Java bytecode is very close to its source code compared to something like machine code; therefore, it is significantly easy to decompile a function and get a very-close if not perfect resemblance of the original code.
+Java bytecode is very close to its source code compared to something like machine code; therefore, it is significantly easier to decompile a function and get a very-close if not perfect resemblance of the original code.
 
 Radon actively fights this using multiple transformations which destroys the original flow when decompiled.
 
