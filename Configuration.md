@@ -14,10 +14,10 @@ For the top level of the configuration, the following keys are seen as valid:
 | flow_obfuscation | Map | Determines how Radon will attempt to obscure the control flow. |
 | reference_obfuscation | Map | Determines how Radon will attempt to hide method invocations and field getters/setters. |
 | number_obfuscation | Map | Determines how Radon will obscure numeral constants. |
-| anti_tamper | String | Determines how Radon will apply integrity-checking of the program. |
-| virtualizer | String | Determines how Radon will virtualize the Java bytecode. |
-| resource_encryption | Boolean | Determines if Radon should encrypt resources. |
+| anti_tamper | Boolean | Determines if Radon should apply integrity-checking to the program. |
+| virtualizer | Boolean | Determines if Radon should virtualize the bytecode. |
 | resource_renamer | Boolean | Determines if Radon should rename resources. |
+| packer | Boolean | Determines if Radon should pack the JAR. |
 | hide_code | Map | Determines how Radon will apply synthetic/bridge flags. |
 | expiration | Map | Determines how Radon will apply expiration-checking of the program. |
 | watermark | Map | Determines the code Radon will embed in the program as a watermark. |
@@ -30,3 +30,4 @@ For the top level of the configuration, the following keys are seen as valid:
 | compression_level | Integer | Determines the zip compression level Radon will use when writing the output. |
 | verify | Boolean | Determines if Radon should quickly verify classes it outputs before finishing up. |
 | trash_classes | Integer | Determines how many nonsensical classes Radon should embed. |
+
