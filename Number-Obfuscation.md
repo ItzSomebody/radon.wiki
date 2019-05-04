@@ -1,5 +1,3 @@
-Radon sports the ability to scramble numeral constants through simple arithmetic and bitwise operations.
-
 | Setting | Expected Value | Description |
 | --- | --- | --- |
 | context_checking | Boolean | Determines if Radon should use context-specific variables to unscramble scrambled numbers. |
