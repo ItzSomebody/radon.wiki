@@ -1,5 +1,3 @@
-Radon implements control flow obfuscation mainly through insertion of bogus code which is never executed.
-
 | Setting | Expected Value | Description |
 | --- | --- | --- |
 | replace_goto | Boolean | Determines if Radon should replace GOTO instructions with semantically equivalent but slightly modified bytecode. |
