@@ -23,11 +23,10 @@ For the top level of the configuration, the following keys are seen as valid:
 | watermark | Map | Determines the code Radon will embed in the program as a watermark. |
 | optimizer | Map | Determines the strategies Radon will use to optimize the program. |
 | shrinker | Map | Determines the strategies Radon will use to shrink the program in size. |
-| member_shuffler | Boolean | Determines if Radon should randomize the order of fields/methods. |
+| member_shuffler | Map | Determines if Radon should randomize the order of fields/methods. |
 | renamer | Map | Determines how Radon will rename classes/methods/fields. |
 | dictionary | String | Determines the dictionary Radon will use for its random string generation. |
 | randomized_string_length | Integer | Determines the length the random strings Radon generates. |
 | compression_level | Integer | Determines the zip compression level Radon will use when writing the output. |
 | verify | Boolean | Determines if Radon should quickly verify classes it outputs before finishing up. |
 | trash_classes | Integer | Determines how many nonsensical classes Radon should embed. |
-
