@@ -1,6 +1,6 @@
 Strings are one of the largest giveaways possible about what code might do. For example, license checks might contain the hostname as a plaintext string needed to verify a client's license key. A reverse-engineer can quickly deduce where the license checks are based on the hostname string.
 
-Radon attempts to solve this by encrypting strings and decrypting them on runtime and potentially confusing a reverse-engineer.
+Radon attempts to solve this by encrypting strings and decrypting them on runtime potentially confusing a reverse-engineer.
 
 Before:
 ```java
