@@ -1,3 +1,4 @@
-The wiki is not done and probably won't be for awhile. If you would like to use Radon, you will probably have to either:
-1. Play with things until they work or
-2. Read through the codebase to figure what does what.
+## Quick Start 
+Usage: `java -jar radon.jar --config example-config.yml`
+Help: `java -jar radon.jar --help`
+
