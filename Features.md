@@ -1,5 +1,5 @@
 | Transformation | Short Desc. | Initial Effectiveness | Resisting RE Effectiveness | Performance Overhead | File Size Overhead |
-| --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | String Encryption | Encrypts string constants. | High. | Low. | Medium to low. | High to low. |
 | Flow Obfuscation | Obscures control flow logic. | High. | Medium. | Medium to low. | High to medium. |
 | Reference Obfuscation | Hides method invocations / field accessing. | High. | Medium. | High to low. | High to medium. |
