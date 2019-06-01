@@ -25,5 +25,6 @@
     * [Shrinker](https://github.com/ItzSomebody/Radon/wiki/Shrinker-Configuration)
     * [Member Shuffler](https://github.com/ItzSomebody/Radon/wiki/Member-Shuffler-Configuration)
     * [Renamer](https://github.com/ItzSomebody/Radon/wiki/Renamer-Configuration)
+* [Dictionaries](Dictionaries)
 * [Attribution](https://github.com/ItzSomebody/Radon/wiki/Attribution)
 * [FAQ](https://github.com/ItzSomebody/Radon/wiki/FAQ)
