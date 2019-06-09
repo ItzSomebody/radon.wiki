@@ -1,4 +1,4 @@
-* [Home](/)
+* [Home](https://github.com/ItzSomebody/Radon/wiki)
 * [Changelog](Changelog)
 * [Features](Features)
   * [String Encryption](String-Encryption)
