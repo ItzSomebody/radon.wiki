@@ -25,6 +25,10 @@ For the top level of the configuration, the following keys are seen as valid:
 | shrinker | Map | Determines the strategies Radon will use to shrink the program in size. |
 | member_shuffler | Map | Determines if Radon should randomize the order of fields/methods. |
 | renamer | Map | Determines how Radon will rename classes/methods/fields. |
+| ejector | Map | Determines how Radon will outline method invocations and field accesses. |
+| bad_annotation | Boolean | Determines if Radon should add illegal annotations to methods. |
+| instruction_set_reducer | Boolean | Determines if Radon should reduce the variety of instruction in methods. |
+| static_initialization | Boolean | Determines if Radon move field values into the static initializer block. |
 | dictionary | String | Determines the dictionary Radon will use for its random string generation. |
 | randomized_string_length | Integer | Determines the length the random strings Radon generates. |
 | compression_level | Integer | Determines the zip compression level Radon will use when writing the output. |

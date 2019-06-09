@@ -1,10 +1,14 @@
+# Changelog
+
 ## 2.0.0 - Redesign of most of the obfuscator
+
 * The transformer system has undergone a major change by removing the heavy, normal, light, remove, obfuscate nonsense and instead allows for individual component enabling.
 * Adding your own transformers is now several times easier as the ConfigurationParser and transformer system has been changed.
 * Removes the useless crasher transformer as many decompilers have gotten smart enough to handle it correctly.
 * Introduces the resource renamer, packer, anti-tamper, and various other transformers.
 
 ## 1.0.5
+
 * Fixes bug that caused all exclusions to not work.
 * Fixes a flaw in the light string encryption decryption code which could lead to collision issues (Thanks [visleaf](https://github.com/visleaf)).
 * Radon now searches sub-directories for libraries (Thanks [freeasbird](https://github.com/freeasbird)).
@@ -13,26 +17,32 @@
 * Adds MissingClassException when library classes are missing.
 
 ## 1.0.4
+
 * Changes a few internals.
 * Changes ASM version to 7.0-beta.
 * Relocates license.txt to root path of Radon jars.
 
 ## 1.0.3
+
 * Sort of fixes the random integer error.
 * Fixes normal string encryption transformer incorrectly encrypting strings.
 * Set default resource adaptation value as META-INF/MANIFEST.MF.
 
 ## 1.0.2
+
 * Fixes invokedynamic and Enum incompatibilities.
 * Fixes light string encryption error.
 
 ## 1.0.1
+
 * Fixes multiple GUI bugs.
 
 ## 1.0.0
+
 * Rewrote everything.
 
 ## 0.9.0
+
 * Changed all anonymous inner classes in MainGUI class to lambdas.
 * Brand new heavy string encryption transformer.
 * Rewrote the string pool transformer.
@@ -234,7 +244,7 @@
 
 ## 0.0.14
 
-* Squashed an annoying buggy in the new NumberObfuscation transformer thanks to https://github.com/JoachimVandersmissen/TestingProject
+* Squashed an annoying buggy in the new NumberObfuscation transformer thanks to JoachimVandersmissen's [TestingProject](https://github.com/JoachimVandersmissen/TestingProject)
 
 ## 0.0.13
 

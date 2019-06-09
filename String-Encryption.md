@@ -3,6 +3,7 @@ Strings are one of the largest giveaways possible about what code might do. For 
 Radon attempts to solve this by encrypting strings and decrypting them on runtime potentially confusing a reverse-engineer.
 
 Before:
+
 ```java
    private static void lambda$createGUI$4() {
       try {
@@ -41,6 +42,7 @@ Before:
 ```
 
 After:
+
 ```java
    private static void lambda$createGUI$4() {
       try {

@@ -1,3 +1,5 @@
+**This is bound to break and will be rewritten sometime in the future.**
+
 Application modification can sometimes be crucial to the process of reverse-engineering a program. This could involve patching license checks so they no longer run, printing strings, or even dumping data.
 
 Radon prevents static modifications by applying a special string encryption technique which is sensitive to modification. Upon modification, the program will decrypt strings incorrectly resulting in incorrect program logic.
