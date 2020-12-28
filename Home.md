@@ -10,15 +10,14 @@ input: "Counter.jar"
 # Output
 output: "Counter-OBF.jar"
 
-# Classpath to use
+# Classpath to build class hierarchy from
+# Note: if you're on Java 9 or higher, the Java API classes are located in the "jmod" files
 libraries:
-  - "C:/Program Files/Java/jre1.8.0_201/lib/rt.jar"
+  - "C:/Program Files/Java/jre1.8.0/lib/rt.jar"
+  - "C:/Program Files/Java/jre1.8.0/lib/jce.jar"
 
 # Shrink the jar size
 shrinker:
-  # Remove ACC_DEPRECATED (0x20000) access flags
-  remove_deprecated: true
-
   # Remove InnerClass attributes
   remove_inner_classes: true
 
@@ -55,15 +54,6 @@ shrinker:
   # Remove unknown attributes
   remove_unknown_attributes: true
 
-  # Remove runtime-visible annotations
-  remove_visible_annotations: true
-
-  # Remove runtime-visible parameter annotations
-  remove_visible_parameter_annotations: true
-
-  # Remove runtime-visible type annotations
-  remove_visible_type_annotations: true
-
 # Optimize the bytecode
 optimizer:
   # Inline GOTO->GOTO sequences
@@ -88,9 +78,6 @@ renamer:
 
 # Obfuscates the flow of the bytecode
 flow_obfuscation:
-  # Swap out GOTO instructions to create more CFG edges
-  replace_goto: true
-
   # Insert fake switches in the bytecode more CFG edges
   insert_bogus_switch_jumps: true
 
@@ -100,17 +87,11 @@ flow_obfuscation:
   # Reorder the bytecode by splitting it in half multiple times
   split_blocks: true
 
-  # Insert fake try-catch blocks (WARNING: will bloat JAR)
-  fake_catch_blocks: true
-
   # Replace IF_ACMP<EQ/NE> with try-catch blocks
   mutilate_null_check: true
 
 # Obfuscate API references
 reference_obfuscation:
-  # Hide field gets/sets and method invocations using a slow dynamic invoker
-  hide_with_indy: false
-  
   # Hide method invocations using a relatively fast dynamic invoker
   hide_with_fast_indy: true
 
@@ -136,35 +117,17 @@ hide_code:
 
 # Scramble numerical constants
 number_obfuscation:
-  # Compute XOR keys based on the context
-  context_checking: true
-
   # Allow Radon to tamper with integers
   integer_tampering: true
 
   # Allow Radon to tamper with longs
   long_tampering: true
 
-  # Allow Radon to tamper with floats
-  float_tampering: true
-
-  # Allow Radon to tamper with doubles
-  double_tampering: true
-
   # Use bitwise (&, |, ^, <<, >>, >>>) operations to obscure (integers and longs only)
   bitwise_operations: true
 
   # Use arithmetic (+, -, *, /, %) operations to obscure
   arithmetic_operations: true
-
-# Pack the output JAR to reduce size
-packer: true
-
-# Prevent tampering with the output JAR (disabled)
-anti_tamper: false
-
-# Rename resources
-resource_renamer: true
 
 # Randomize the order of fields and methods
 member_shuffler:
@@ -174,42 +137,6 @@ member_shuffler:
   # Randomize the order of methods
   shuffle_methods: true
 
-# Corrupt the output JAR CRCs to prevent extraction
-corrupt_crc: true
-
-# Translate the bytecode into a custom instruction set
-virtualizer: true
-
-# Prevent debugging
-anti_debug:
-  message: "Debugger detected"
-
-# Move static initialization into a static block
-static_initialization: true
-
-# Obscure method calls / field accesses using a special type of outlining
-ejector:
-  # Outline method calls
-  eject_call: true
-
-  # Outline field sets
-  eject_field_set: true
-
-  # Insert junk argument(s)
-  junk_argument: true
-  junk_argument_strength: 10
-
-# Insert illegal annotations to crash FernFlower
-bad_annotation: true
-
-# Watermark the output JAR to uniquely identify the copy
-watermark:
-  # Message to embed / hide
-  message: "ItzSomebody"
-
-  # Key to encrypt the message with
-  key: "HARD2CRACK"
-
 # Level of compression to use on the output JAR
 compression_level: 9
 
@@ -218,9 +145,6 @@ dictionary: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 
 # Initial string length for randomly generated strings
 randomized_string_length: 1
-
-# Fake classes to add to the output JAR for confusion
-trash_classes: 10
 
 # Exclusions to mask certain classes or their members from being tampered with
 exclusions:

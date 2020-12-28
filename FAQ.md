@@ -1,11 +1,43 @@
 ## FAQ
-* **Q: Is this uncrackable/undeobfuscatable?**
-* *A: No. Nothing is impossible to deobfuscate or reverse-engineer. Furthermore, Radon is far from being hard to deobfuscate. On a scale of 1 to 10 on how hard Radon is to deobfuscate, I'd say 3 in the best possible scenario.*
-* **Q: Why is this open-sourced?**
-* *A: I made Radon as a way to experiment with obfuscation and to become familiar with the JVM bytecode instruction set and as a codebase if anyone wants to mess around.*
-* **Q: Doesn't that make it easier to deobfuscate?**
-* *A: Probably.*
-* **Q: Why are concepts taken directly from other obfuscators/bytecode manipulation tools? (i.e. expiration transformer which is directly based on Allatori's expiration obfuscation)**
-* *A: I thought those would be interesting to include in an obfuscation tool.*
-* **Q: My Java 9+ installation doesn't have a rt.jar! What do I do?**
-* *A: Try [this](https://github.com/Storyyeller/jrt-extractor).*
+* **Q: Is this uncrackable/undeobfuscatable?**  
+*A: No. Nothing is impossible to deobfuscate or reverse-engineer. Furthermore, Radon is far from being hard to 
+  deobfuscate. On a scale of 1 to 10 on how hard Radon is to deobfuscate, I'd say 2 in the best possible scenario.*
+  
+* **Q: Why is this open-sourced?**  
+*A: I made Radon as a way to experiment with obfuscation and to become familiar with the JVM bytecode instruction set 
+  and as a codebase if anyone wants to mess around. Furthermore, I strongly support the FOSS ideology.*
+  
+* **Q: Doesn't Radon being open-sourced make it easier to deobfuscate?**  
+*A: Probably.*
+  
+* **Q: Can Spring apps be obfuscated with this?**  
+*A: Out of the box, no. Starting from Radon 3, I will never add support for Spring or multiversion JARs.*
+  
+* **Q: What does '... "org/somelib/TableFactoryBuilder" not found in classpath' mean?**  
+*A: Radon internally determines how to construct certain entities in the classfile based on the class hierarchy of the 
+  JAR being obfuscated. For this reason, Radon needs access to library classes used by the project. Make sure you add 
+  the appropriate libraries so this doesn't show up.*
+  
+* **Q: Can I use all transformers for maximum protection?**  
+*A: You could, but you should note that it's very likely that the program will break and/or there will be a large 
+  overhead in file size and/or performance.*
+  
+* **Q: Why do certain combinations of transformers break the program?**  
+*A: Radon is intended to be an experimental project, not a commercial product protector. Not all features are meant to 
+  work together.*
+  
+* **Q: What version of Java is required to run Radon 2?**  
+*A: Java 8+.*
+  
+* **Q: What version of Java is my software required to written in to work with Radon?**  
+*A: Radon can theoretically obfuscate software written in any Java version provided that the `asm` library is compatible
+  with the classfile version.*
+  
+* **Q: Does Radon support Android?**  
+*A: While the answer is technically yes, I will not provide support for issues pertaining to Android apps.*
+  
+* **Q: Does Radon have Gradle, Maven, or Ant integration?**  
+*A: No. You are more than welcome to make a PR to add such functionality if desired.*
+
+* **Q: Will there be a GUI for Radon?**  
+*A: There is a GUI planned for the 3.0.0 release; however, a GUI is very low on my priority list, so it will awhile before one is actually made.*
