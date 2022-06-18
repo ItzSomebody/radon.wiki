@@ -1,19 +1,45 @@
-Exclusions are always in the the following format: `<ExclusionType>: <Pattern>`. The exclusion patterns are treated as **regular expressions**.
+**Note: You will need a basic understanding of internal class/method/field names to understand how Radon processes 
+exclusions.**
 
-To exclude methods, you must use the format: `<ExclusionType>: <ContainingClass>.<MethodName><MethodDescription>`. Fields are excluded in the format `<ExclusionType>: <ContainingClass>.<FieldName>.<FieldDescription>`.
+Exclusions in Radon are regex-based and are matched using the code in the following file: [https://github.com/ItzSomebody/radon/blob/c84286d9ab86c95edf2c976066c4a78ccd8bbb0a/src/main/java/me/itzsomebody/radon/exclusions/ExclusionManager.java](https://github.com/ItzSomebody/radon/blob/c84286d9ab86c95edf2c976066c4a78ccd8bbb0a/src/main/java/me/itzsomebody/radon/exclusions/ExclusionManager.java)
 
-All classes, methods, and fields are checked against exclusion __***at their internal bytecode representations***__. This means that
+**The use of `java.util.regex.Matcher#matches()` is intentional and should be considered whilst creating an exclusion.**
 
+* When **classes** are checked for exclusion, the internal name is passed into `other`. e.g.
 ```java
-package me.itzsomebody;
+// Check for java.lang.Object and java.lang.String
+Exclusion exclusion = new Exclusion("java/lang/(Object|String)");
 
-public class Test {
-    public static void main(String[] args) {
-        System.out.println("Test");
-    }
-}
+System.out.println(exclusion.matches("java/lang/Object")); // true
+System.out.println(exclusion.matches("java/lang/String")); // true
+System.out.println(exclusion.matches("java/lang/String isEmpty()Z")); // false
+System.out.println(exclusion.matches("java/lang/Number")); // false
+```
+```java
+// Check for all classes that start with "java.lang" in their internal name
+Exclusion exclusion = new Exclusion("java/lang.*");
+
+System.out.println(exclusion.matches("java/lang/Object")); // true
+System.out.println(exclusion.matches("java/lang/String")); // true
+System.out.println(exclusion.matches("java/lang/String.isEmpty()Z")); // true - be careful when playing with ".*"
+System.out.println(exclusion.matches("java/lang/Number")); // true
 ```
 
-will be seen checked as `me/itzsomebody/Test.main([Ljava/lang/String;)V` to Radon.
+* When **methods** are checked for exclusion, `<internal owner name>.<method name><internal method description>` is
+passed into `other`. e.g.
+```java
+// Check for java.lang.String.isEmpty()
+Exclusion exclusion = new Exclusion("java/lang/String.isEmpty\\(\\)Z");
 
-For example, `string_encryption: me/itzsomebody/test/.*` will exclude all classes in the package `me.itzsomebody.test` from having strings encrypted.
+System.out.println(exclusion.matches("java/lang/String.isEmpty()Z")); // true
+System.out.println(exclusion.matches("java/lang/String.toCharArray()[C")); // false
+```
+* When **fields** are checked for exclusion, `<internal owner name>.<field name>.<internal field description>` is
+passed into `other`. e.g.
+```java
+// Check for java.lang.System.out
+Exclusion exclusion = new Exclusion("java/lang/System.out.Ljava/io/PrintStream;");
+
+System.out.println(exclusion.matches("java/lang/System.out.Ljava/lang/PrintStream;")); // true
+System.out.println(exclusion.matches("java/lang/System.err.Ljava/lang/PrintStream;")); // false
+```
