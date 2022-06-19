@@ -5,7 +5,7 @@ Exclusions in Radon are regex-based and are matched using the code in the follow
 
 **The use of `java.util.regex.Matcher#matches()` is intentional and should be considered whilst creating an exclusion.**
 
-* When **classes** are checked for exclusion, the internal name is passed into `other`. e.g.
+* When **classes** are checked for exclusion, the internal name is passed into `pattern`. e.g.
 ```java
 // Check for java.lang.Object and java.lang.String
 Exclusion exclusion = new Exclusion("java/lang/(Object|String)");
@@ -26,7 +26,7 @@ System.out.println(exclusion.matches("java/lang/Number")); // true
 ```
 
 * When **methods** are checked for exclusion, `<internal owner name>.<method name><internal method description>` is
-passed into `other`. e.g.
+passed into `pattern`. e.g.
 ```java
 // Check for java.lang.String.isEmpty()
 Exclusion exclusion = new Exclusion("java/lang/String.isEmpty\\(\\)Z");
@@ -35,7 +35,7 @@ System.out.println(exclusion.matches("java/lang/String.isEmpty()Z")); // true
 System.out.println(exclusion.matches("java/lang/String.toCharArray()[C")); // false
 ```
 * When **fields** are checked for exclusion, `<internal owner name>.<field name>.<internal field description>` is
-passed into `other`. e.g.
+passed into `pattern`. e.g.
 ```java
 // Check for java.lang.System.out
 Exclusion exclusion = new Exclusion("java/lang/System.out.Ljava/io/PrintStream;");
